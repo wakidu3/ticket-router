@@ -103,7 +103,7 @@ def build_html(
     {desc_html}
 
     <hr style="border:none;border-top:1px solid #e0e0e0;margin:20px 0;">
-    <a href="{html_lib.escape(jira_url)}" style="color:#1976d2;text-decoration:none;font-size:13px;">
+    <a href="{html_lib.escape('/'.join(jira_url.split('/')[:3]))}" style="color:#1976d2;text-decoration:none;font-size:13px;">
       View {html_lib.escape(ticket_key)} in Jira &rarr;
     </a>
 
