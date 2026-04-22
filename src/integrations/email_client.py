@@ -163,7 +163,7 @@ class EmailClient:
         self.from_addr = os.environ.get("SMTP_FROM", self.user)
 
     def _send_via_ssl(self, msg: MIMEMultipart) -> None:
-        with smtplib.SMTP_SSL(self.host, 465, timeout=SMTP_TIMEOUT_SECONDS) as smtp:
+        with smtplib.SMTP_SSL(self.host, self.port, timeout=SMTP_TIMEOUT_SECONDS) as smtp:
             smtp.login(self.user, self.password)
             smtp.send_message(msg)
 

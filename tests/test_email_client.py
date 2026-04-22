@@ -107,6 +107,17 @@ def test_send_connects_to_correct_host_and_port(client, mock_smtp):
     smtp_cls.assert_called_once_with("smtp.example.com", 465, timeout=15)
 
 
+def test_send_respects_custom_smtp_port(monkeypatch, mock_smtp):
+    """SMTP_PORT env var must be used — not hardcoded 465."""
+    smtp_cls, server = mock_smtp
+    env = {**SMTP_ENV, "SMTP_PORT": "2525"}
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
+    c = EmailClient()
+    c.send(to="eng@example.com", subject="s", plain="p", html="<p>h</p>")
+    smtp_cls.assert_called_once_with("smtp.example.com", 2525, timeout=15)
+
+
 def test_send_logs_in_with_correct_credentials(client, mock_smtp):
     _, server = mock_smtp
     client.send(to="x@example.com", subject="s", plain="p", html="<p>h</p>")
