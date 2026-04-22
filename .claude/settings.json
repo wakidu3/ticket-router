@@ -28,7 +28,7 @@
       "Bash(grep*)"
     ],
     "deny": [
-      // "Read(.env)",
+      "Read(.env)",
       "Write(.env)",
       "Read(.git/**)",
       "Write(.git/**)"
