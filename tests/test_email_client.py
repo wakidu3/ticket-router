@@ -209,6 +209,12 @@ def test_html_contains_jira_link():
     assert "acme.atlassian.net/browse/PROJ-99" in h
 
 
+def test_html_footer_links_to_ticket_not_homepage():
+    """Footer 'View in Jira' href must be the full ticket URL, not just the domain."""
+    h = build_html(**{k: v for k, v in NOTIFICATION_KWARGS.items() if k != "to" and k != "subject_prefix"})
+    assert 'href="https://acme.atlassian.net/browse/PROJ-99"' in h
+
+
 def test_html_escapes_special_chars():
     h = build_html(
         ticket_key="XSS-1",
